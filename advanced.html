@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dharani | Cloud Engineer</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* PROFESSIONAL BACKGROUND */
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    transition: 0.3s;
+}
+
+/* DARK MODE */
+.dark {
+    background: #121212;
+}
+
+/* NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #00d4ff;
+}
+
+button {
+    padding: 6px 12px;
+    margin-left: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero span {
+    color: #00d4ff;
+}
+
+.hero p {
+    opacity: 0.8;
+}
+
+/* CONTAINER */
+.container {
+    width: 85%;
+    margin: auto;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    margin: 30px 0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.6s;
+}
+
+.dark .card {
+    background: rgba(255,255,255,0.05);
+}
+
+/* SKILLS */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill {
+    background: #00d4ff;
+    color: black;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* PROJECT GRID */
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* BUTTON */
+.btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #00d4ff;
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button onclick="toggleMode()">🌙</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Hello, I'm <span>Dharani</span></h1>
+    <p>Aspiring Cloud Engineer | Python Developer</p>
+</div>
+
+<div class="container">
+
+<!-- ABOUT -->
+<div id="about" class="card">
+    <h2>About Me</h2>
+    <p>
+        I am a Computer Science student passionate about Cloud Computing, Python, 
+        and Web Development. I focus on building real-world projects and improving my skills daily.
+    </p>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="card">
+    <h2>Skills</h2>
+    <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Python</div>
+        <div class="skill">Git</div>
+        <div class="skill">GitHub</div>
+        <div class="skill">AWS</div>
+    </div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects">
+    <h2>Projects</h2>
+    <div class="projects">
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Personal portfolio built using HTML, CSS & JS.</p>
+            <a href="#" class="btn">View</a>
+        </div>
+
+        <div class="card">
+            <h3>Cloud Resume Project</h3>
+            <p>Deployed resume using AWS services.</p>
+            <a href="#" class="btn">View</a>
+        </div>
+
+        <div class="card">
+            <h3>Python CLI Tool</h3>
+            <p>Command-line tool for automation using Python.</p>
+            <a href="#" class="btn">View</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="card">
+    <h2>Contact</h2>
+    <p>Email: dharani@email.com</p>
+    <a href="#" class="btn">Hire Me</a>
+</div>
+
+</div>
+
+
+<script>
+// DARK MODE
+function toggleMode() {
+    document.body.classList.toggle("dark");
+}
+
+// SCROLL ANIMATION
+const cards = document.querySelectorAll(".card");
+
+window.addEventListener("scroll", () => {
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+            card.style.opacity = 1;
+            card.style.transform = "translateY(0)";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
